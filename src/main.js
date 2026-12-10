@@ -339,11 +339,28 @@ function wireTabs() {
         rail = target === 'views' ? $('#water-left') : target === 'controls' ? $('#water-right') : $('#water-right');
       }
       const alreadyOpen = rail?.classList.contains('is-open');
+      const sameTab = btn.classList.contains('is-active');
       closeMobileSheet();
-      if (!alreadyOpen && rail) {
-        rail.classList.add('is-open');
-        rail.scrollTop = 0;
+      if (!alreadyOpen || !sameTab) {
+        rail?.classList.add('is-open');
+        if (rail) rail.scrollTop = 0;
         btn.classList.add('is-active');
+        // Show only the part of the rail this tab is about. Groups are marked
+        // in index.html with data-mobile-section="controls" or "data".
+        if (rail) {
+          const want = target === 'views' ? null : target;
+          $$('[data-mobile-section]', rail).forEach((el) => {
+            el.classList.toggle('is-mobile-hidden', !!want && el.dataset.mobileSection !== want);
+          });
+          // The sheet title follows the tab you tapped.
+          const title = rail.querySelector('.rail-head h2');
+          if (title && want) {
+            const key = isSolar
+              ? want === 'data' ? 'app.time' : 's.panel.time'
+              : want === 'data' ? 'w.panel.dashboard' : 'w.panel.controls';
+            title.textContent = t(key);
+          }
+        }
       }
     });
   });
@@ -352,6 +369,8 @@ function wireTabs() {
 function closeMobileSheet() {
   $$('.rail').forEach((r) => r.classList.remove('is-open'));
   $$('#mobile-tabs button').forEach((b) => b.classList.remove('is-active'));
+  // Put every rail group back, so the desktop layout is never left filtered.
+  $$('[data-mobile-section]').forEach((el) => el.classList.remove('is-mobile-hidden'));
 }
 
 /* ------------------------------------------------------------------ */

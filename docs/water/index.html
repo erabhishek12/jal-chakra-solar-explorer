@@ -10,8 +10,8 @@
       content="Two interactive 3D science labs for Class 7-8: the water cycle (Jal Chakra) and the Solar System (Solar Explorer)."
     />
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23125b8a'/%3E%3Cpath d='M16 6c5 6 7 8.5 7 12a7 7 0 0 1-14 0c0-3.5 2-6 7-12z' fill='%23d9eefb'/%3E%3C/svg%3E" />
-    <script type="module" crossorigin src="./assets/index-P4-5iDxQ.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-52UzrzDT.css">
+    <script type="module" crossorigin src="./assets/index-EKnlqDRo.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Dl_Rayuw.css">
     <script>
       // This copy of the app always opens the water lab.
       try { localStorage.setItem('jalchakra.lab', 'water'); } catch (e) {}
@@ -229,7 +229,7 @@
             </button>
           </div>
 
-          <div class="ctrl-list" id="water-controls">
+          <div class="ctrl-list" id="water-controls" data-mobile-section="controls">
             <div class="ctrl" data-ctrl="sunlight">
               <label for="sunlight"><span data-i18n="w.ctrl.sunlight"></span><b id="out-sunlight">85%</b></label>
               <input type="range" id="sunlight" min="0" max="100" value="85" step="1" data-i18n-aria="w.ctrl.sunlight" />
@@ -262,7 +262,7 @@
             </div>
           </div>
 
-          <div class="meter-card">
+          <div class="meter-card" data-mobile-section="data">
             <div class="meter-row">
               <span data-i18n="w.ctrl.evapPotential"></span>
               <b id="out-potential">—</b>
@@ -276,10 +276,10 @@
             <p id="saturation-note" class="tiny muted"></p>
           </div>
 
-          <div class="rail-head rail-head-sub">
+          <div class="rail-head rail-head-sub" data-mobile-section="controls">
             <h2 data-i18n="w.panel.playback"></h2>
           </div>
-          <div class="playback">
+          <div class="playback playback-sticky" data-mobile-section="controls">
             <div class="speed-row">
               <label for="water-speed"><span data-i18n="app.speed"></span> <b id="out-speed">1×</b></label>
               <input type="range" id="water-speed" min="0.5" max="8" value="1" step="0.5" data-i18n-aria="app.speed" />
@@ -303,6 +303,7 @@
             <p class="tiny muted" data-i18n="w.rain.hint"></p>
           </div>
 
+          <div data-mobile-section="data">
           <div class="rail-head rail-head-sub">
             <h2 data-i18n="w.panel.dashboard"></h2>
           </div>
@@ -341,6 +342,7 @@
             <p class="tiny muted" id="budget-note">
               <span data-i18n="w.budget.conserved"></span> · <span data-i18n="app.illustrative"></span>
             </p>
+          </div>
           </div>
         </aside>
       </main>
@@ -421,7 +423,7 @@
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
             </button>
           </div>
-          <div class="playback">
+          <div class="playback playback-sticky" data-mobile-section="controls">
             <div class="speed-row">
               <label for="solar-speed"><span data-i18n="s.ctrl.speed"></span> <b id="out-solar-speed">1×</b></label>
               <input type="range" id="solar-speed" min="0" max="100" value="21" step="1" />
@@ -440,10 +442,10 @@
             </div>
           </div>
 
-          <div class="rail-head rail-head-sub">
+          <div class="rail-head rail-head-sub" data-mobile-section="controls">
             <h2 data-i18n="s.panel.motion"></h2>
           </div>
-          <div class="switch-list">
+          <div class="switch-list" data-mobile-section="controls">
             <label class="switch"><input type="checkbox" id="toggle-rotation" checked /><span class="switch-track"></span><span data-i18n="s.ctrl.rotation"></span></label>
             <label class="switch"><input type="checkbox" id="toggle-revolution" checked /><span class="switch-track"></span><span data-i18n="s.ctrl.revolution"></span></label>
             <label class="switch"><input type="checkbox" id="toggle-orbits" checked /><span class="switch-track"></span><span data-i18n="s.ctrl.orbits"></span></label>
@@ -451,12 +453,12 @@
             <label class="switch"><input type="checkbox" id="toggle-belt" checked /><span class="switch-track"></span><span data-i18n="s.ctrl.belt"></span></label>
           </div>
 
-          <p class="note-box tiny"><span data-i18n="s.ctrl.tilt"></span> <span data-i18n="s.ctrl.scale"></span></p>
+          <p class="note-box tiny" data-mobile-section="controls"><span data-i18n="s.ctrl.tilt"></span> <span data-i18n="s.ctrl.scale"></span></p>
 
-          <div class="rail-head rail-head-sub">
+          <div class="rail-head rail-head-sub" data-mobile-section="data">
             <h2 data-i18n="app.time"></h2>
           </div>
-          <div class="time-card">
+          <div class="time-card" data-mobile-section="data">
             <div class="time-big" id="solar-time-big">Day 0</div>
             <div class="time-sub" id="solar-time-years">0.00 Earth years</div>
           </div>

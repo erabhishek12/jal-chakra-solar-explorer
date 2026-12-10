@@ -33,11 +33,26 @@ const sheet = await page.evaluate(() => {
     maxHeightPct: Math.round(100*b.height/window.innerHeight) };
 });
 console.log('sheet', JSON.stringify(sheet));
+const controlsOnly = await page.evaluate(() => ({
+  dashVisible: !!document.querySelector('#water-dashboard')?.offsetParent,
+  slidersVisible: !!document.querySelector('#water-controls')?.offsetParent,
+}));
+console.log('controls tab shows sliders only:', JSON.stringify(controlsOnly));
 await page.screenshot({ path: 'tests/m-02-controls.png' });
 
 // change a slider on mobile
 await page.evaluate(() => { const el = document.querySelector('#sunlight'); el.value='40'; el.dispatchEvent(new Event('input',{bubbles:true})); });
 console.log('sunlight after touch change:', await page.textContent('#out-sunlight'));
+// Data tab shows the live numbers instead of the sliders
+await page.click('#mobile-tabs button[data-mobile="data"]');
+await page.waitForTimeout(900);
+const dataOnly = await page.evaluate(() => ({
+  dashVisible: !!document.querySelector('#water-dashboard')?.offsetParent,
+  slidersVisible: !!document.querySelector('#water-controls')?.offsetParent,
+  pauseVisible: !!document.querySelector('#btn-water-pause')?.offsetParent,
+}));
+console.log('data tab shows dashboard only:', JSON.stringify(dataOnly));
+await page.screenshot({ path: 'tests/m-02b-data.png' });
 // close sheet
 await page.click('.rail-close[data-close-rail="water-right"]');
 await page.waitForTimeout(700);

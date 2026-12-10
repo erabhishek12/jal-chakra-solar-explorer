@@ -2928,3 +2928,62 @@ body.is-resizing * {
   line-height: 1.45;
   color: #9fb2d4;
 }
+
+/* ---------------------------------------------------------------- 8 */
+/* short screens (laptops at 1366×768, split windows)
+   The rails hold a lot of controls. On a short screen the sliders and the
+   live numbers cannot both fit, so the Playback block (pause, speed, reset,
+   rain) sticks to the bottom of the rail and stays reachable while the rest
+   of the rail scrolls. The extra bottom padding stops content hiding under it. */
+@media (min-width: 861px) and (max-height: 900px) {
+  .rail {
+    padding-top: 12px;
+    padding-bottom: 12px;
+    gap: 10px;
+  }
+  .rail-head {
+    margin-bottom: 0;
+  }
+  .rail-section {
+    padding-bottom: 8px;
+  }
+  .slider-row {
+    margin-bottom: 6px;
+  }
+  .slider-help {
+    margin-top: 2px;
+    margin-bottom: 4px;
+  }
+  .playback.playback-sticky {
+    position: sticky;
+    bottom: 0;
+    z-index: 3;
+    margin: 0 -12px;
+    padding: 10px 12px 10px;
+    background: linear-gradient(180deg, rgba(251, 250, 246, 0) 0%, var(--paper) 22%);
+    border-top: 1px solid var(--line);
+  }
+  .playback.playback-sticky .tiny {
+    display: none;
+  }
+  .playback.playback-sticky .btn-row {
+    margin-top: 6px;
+  }
+}
+
+/* ---------------------------------------------------------------- 9 */
+/* Phone bottom-sheet tabs show only their own part of the right rail.
+   main.js adds .is-mobile-hidden to the groups that do not belong to the
+   tab you tapped (Controls = sliders + playback, Data = meters + budget). */
+@media (max-width: 860px) {
+  .is-mobile-hidden {
+    display: none !important;
+  }
+  .dash-cell {
+    padding: 6px 8px;
+  }
+  /* The sheet title already names the section, so the inner heading can go. */
+  .rail-head-sub[data-mobile-section="data"] {
+    display: none;
+  }
+}

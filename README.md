@@ -1,12 +1,17 @@
 # Jal Chakra + Solar Explorer
 
-**Live site:** <https://erabhishek12.github.io/jal-chakra-solar-explorer/>
+**Live site:** <https://erabhi.in/jal-chakra-solar-explorer/>
+(the same page is also served at
+<https://erabhishek12.github.io/jal-chakra-solar-explorer/>, which redirects to the
+custom domain)
 
 | Path | Lab | Direct link |
 | --- | --- | --- |
-| `/` | picker page | https://erabhishek12.github.io/jal-chakra-solar-explorer/ |
-| `/water/` | Jal Chakra (water cycle) | https://erabhishek12.github.io/jal-chakra-solar-explorer/water/ |
-| `/solar/` | Solar Explorer (solar system) | https://erabhishek12.github.io/jal-chakra-solar-explorer/solar/ |
+| `/` | picker page with both labs | <https://erabhi.in/jal-chakra-solar-explorer/> |
+| `/water/` | Jal Chakra (water cycle) | <https://erabhi.in/jal-chakra-solar-explorer/water/> |
+| `/solar/` | Solar Explorer (solar system) | <https://erabhi.in/jal-chakra-solar-explorer/solar/> |
+
+Source code: <https://github.com/erabhishek12/jal-chakra-solar-explorer>
 
 Two interactive 3D science labs that run in the browser. They were built from two
 school project briefs (water cycle and solar system) and are meant for Class 7–8
@@ -215,6 +220,8 @@ npx vite preview --port 5199 --strictPort &
 node tests/sim.test.mjs        # pure model tests, no browser needed
 node tests/functional.mjs      # 78 end-to-end checks across both labs
 node tests/mobile.mjs          # 390 × 844 phone layout screenshots + checks
+node tests/pages.mjs           # checks the docs/ build on a static server
+node tests/live.mjs            # checks the deployed GitHub Pages site
 node tests/views.mjs           # one screenshot per water camera view
 node tests/solar3.mjs          # solar screenshots + info-card assertions
 ```
@@ -230,6 +237,8 @@ chromium` and adjust the import path at the top of each test file.)
 | `tests/sim.test.mjs` | **31 / 31 pass** — conservation over 60 model days (total 1000.000000), no negatives or NaNs, all five presets conserve, dry air evaporates more than humid (234.1 vs 78.1 units), cooling raises the saturation ratio and causes condensation, permeable soil infiltrates 80.6 vs 8.4 for clay, high sunlight evaporates 196.3 vs 123.4, rain happens within 30 model days at defaults with the lake still holding water (440 units), saturation vapour pressure at 20 °C ≈ 23.33 hPa, and the simulation is deterministic (same input → same output). |
 | `tests/functional.mjs` | **78 / 78 checks pass, 0 console errors** — sliders change the model and the readouts; humidity lowers evaporation potential (0.325 → 0.017); cooling raises cloud-level saturation (1.99 → 2.41); pause freezes model time and resume continues it; speed reaches 4× and the solar slider spans 0.25× to 100×; the rain demo refuses to start on an empty cloud; all five presets conserve 1000 units and differ in behaviour (dry stores 726 vs rainy 210); all six camera views switch; all three experiments produce measured tables; the quiz scores 5/5 when answered correctly; reset restores the default reservoirs and day 0; Hindi labels apply and switch back; help and About open with sources; the water budget is still 1000 after the whole session (1000.000000000); all eight planets and the Sun/Moon open matching 7-row fact cards; motion toggles work; Earth–Moon, size-comparison and overview cameras work; the Earth Lab marker changes the day/night readout; compare shows "Jupiter is 11.21× wider than Earth"; fullscreen does not throw. |
 | `tests/mobile.mjs` | Passes at 390 × 844: no horizontal scrolling, the bottom tab bar is 46 px tall and the canvas fills the rest, the controls sheet opens as a 56 vh bottom sheet, a slider change applies (40%), the planet list is reachable and Mars can be selected. Screenshots: `tests/m-01.png` … `tests/m-06-mars.png`. |
+| `tests/pages.mjs` | **All checks pass on a plain static server** (this is how GitHub Pages serves the site): `/` HTTP 200 with both cards, `/water/` opens the water lab with a live canvas and a 1000-unit budget, `/solar/` opens the solar lab with 8 planets, `/water/#solar` deep-links straight to the solar lab. 0 console errors, 0 failed requests. |
+| `tests/live.mjs` | **Run against the deployed site** at <https://erabhi.in/jal-chakra-solar-explorer/>: landing page 200, `/water/` → water lab, `/solar/` → solar lab, and the in-app Jal Chakra ↔ Solar Explorer switch works. 0 console errors. |
 | `tests/views.mjs`, `tests/solar3.mjs` | Screenshots captured for every water view and for the solar overview, Saturn close-up, Earth Lab, compare, size comparison and quiz, with **no page errors**. |
 
 On a phone the solar overview now fans all eight labels outwards from the Sun
@@ -258,6 +267,14 @@ phones.
 * **Physics is time-stepped at 24 steps per model day.** Very large speed values
   (8×) still use that step size, so results are stable but not finer.
 * **Moon counts** are deliberately not shown as an exact number.
+* **Short laptop screens scroll.** At 1400 × 880 the right rail is 822 px tall
+  but its content is taller, so the dashboard and budget chart sit below the
+  fold; the Playback block (speed, pause, reset, rain) is pinned to the bottom of
+  the rail so it is always reachable. Nothing is cut off, but you do scroll.
+* **Phone sheets show one section at a time.** Tapping *Controls* shows the
+  sliders and playback buttons; tapping *Data* shows the live numbers and the
+  water budget. This is deliberate — the full rail would not fit on a 390 px
+  screen — but it means you cannot see a slider and its live number at once.
 * The test suite runs on **software WebGL (SwiftShader)** at roughly 2 frames per
   second, which is why some checks wait several seconds and why camera moves were
   screenshotted after forcing `instant` framing. On a real GPU the same code runs
@@ -302,7 +319,7 @@ code works at `/water/` and at a project URL like
 `https://<user>.github.io/<repo>/water/`.
 
 In GitHub: **Settings → Pages → Build and deployment → Deploy from a branch →
-branch `main`, folder `/docs`**. The `.nojekyll` file in `docs/` stops GitHub
+branch `main`, folder `/docs`** (already configured for this repository). The `.nojekyll` file in `docs/` stops GitHub
 from filtering the asset files.
 
 Link directly to a lab from anywhere: `.../#solar` opens Solar Explorer inside

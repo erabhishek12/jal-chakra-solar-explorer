@@ -66,6 +66,8 @@ export default {
   'w.nav.experiments': 'प्रयोग',
   'w.nav.quiz': 'क्विज़',
   'w.nav.scene': 'अन्वेषण',
+  'w.sec.conditions': 'मौसम की स्थिति',
+  'w.sec.live': 'लाइव माप',
   'w.panel.views': 'दृश्य',
   'w.panel.controls': 'मौसम नियंत्रण',
   'w.panel.presets': 'परिदृश्य',

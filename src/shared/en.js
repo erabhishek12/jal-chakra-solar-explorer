@@ -66,6 +66,8 @@ export default {
   'w.nav.experiments': 'Experiments',
   'w.nav.quiz': 'Quiz',
   'w.nav.scene': 'Explore',
+  'w.sec.conditions': 'Weather conditions',
+  'w.sec.live': 'Live measurements',
   'w.panel.views': 'Scene views',
   'w.panel.controls': 'Weather controls',
   'w.panel.presets': 'Scenario presets',
