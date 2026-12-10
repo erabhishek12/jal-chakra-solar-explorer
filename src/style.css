@@ -2982,8 +2982,10 @@ body.is-resizing * {
   .dash-cell {
     padding: 6px 8px;
   }
-  /* The sheet title already names the section, so the inner heading can go. */
-  .rail-head-sub[data-mobile-section="data"] {
+  /* The sheet title already names the section, so the inner heading can go
+     (it may be the group itself, as in the solar lab, or a child, as in water). */
+  .rail-head-sub[data-mobile-section="data"],
+  [data-mobile-section="data"] .rail-head-sub {
     display: none;
   }
 }
