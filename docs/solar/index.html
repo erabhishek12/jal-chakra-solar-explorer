@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#f6f3ec" />
+    <title>Jal Chakra · Solar Explorer — 3D Science Labs</title>
+    <meta
+      name="description"
+      content="Two interactive 3D science labs for Class 7-8: the water cycle (Jal Chakra) and the Solar System (Solar Explorer)."
+    />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23125b8a'/%3E%3Cpath d='M16 6c5 6 7 8.5 7 12a7 7 0 0 1-14 0c0-3.5 2-6 7-12z' fill='%23d9eefb'/%3E%3C/svg%3E" />
+    <script type="module" crossorigin src="./assets/index-P4-5iDxQ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-52UzrzDT.css">
+    <script>
+      // This copy of the app always opens the solar lab.
+      try { localStorage.setItem('jalchakra.lab', 'solar'); } catch (e) {}
+      if (!location.hash) location.hash = 'solar';
+    </script>
+  </head>
+  <body>
+    <!-- ============================= LOADING ============================= -->
+    <div id="loader" class="loader" role="status" aria-live="polite">
+      <div class="loader-card">
+        <div class="loader-mark" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="52" height="52">
+            <circle cx="32" cy="32" r="30" fill="none" stroke="currentColor" stroke-opacity=".18" stroke-width="3" />
+            <circle id="loader-ring" cx="32" cy="32" r="30" fill="none" stroke="currentColor" stroke-width="3"
+              stroke-linecap="round" stroke-dasharray="40 149" transform="rotate(-90 32 32)" />
+            <path d="M32 16c7 8.5 10 12.5 10 18a10 10 0 0 1-20 0c0-5.5 3-9.5 10-18z" fill="currentColor" opacity=".85" />
+          </svg>
+        </div>
+        <h2 id="loader-title">Loading scene</h2>
+        <p id="loader-text" class="muted">Building terrain and materials…</p>
+        <div class="loader-track"><div id="loader-bar" class="loader-fill" style="width: 5%"></div></div>
+        <p id="loader-pct" class="tiny muted">5%</p>
+      </div>
+    </div>
+
+    <!-- ============================= WEBGL FAIL ============================= -->
+    <div id="webgl-fallback" class="fallback hidden" role="alert">
+      <div class="fallback-card">
+        <h2 id="fallback-title">3D could not start</h2>
+        <p id="fallback-body">
+          This page needs WebGL. Try a recent version of Chrome, Firefox, Edge or Safari, and make sure
+          hardware acceleration is switched on.
+        </p>
+        <button id="btn-retry-webgl" class="btn btn-primary">Try again</button>
+      </div>
+    </div>
+
+    <div id="app" class="app hidden">
+      <!-- ============================= HEADER ============================= -->
+      <header class="topbar">
+        <button id="btn-menu" class="icon-btn menu-btn" aria-label="Menu" data-i18n-title="app.menu">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+        </button>
+
+        <div class="brand">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <div class="brand-text">
+            <h1 id="brand-title">Jal Chakra</h1>
+            <p id="brand-sub" class="brand-sub">Interactive 3D Water Cycle Lab</p>
+          </div>
+        </div>
+
+        <nav class="topnav" aria-label="Sections">
+          <button class="nav-btn is-active" data-section="scene" data-lab="water" data-i18n="w.nav.explore"></button>
+          <button class="nav-btn" data-section="experiments" data-lab="water" data-i18n="w.nav.experiments"></button>
+          <button class="nav-btn" data-section="quiz" data-lab="water" data-i18n="w.nav.quiz"></button>
+          <button class="nav-btn is-active hidden" data-section="scene" data-lab="solar" data-i18n="s.nav.explore"></button>
+          <button class="nav-btn hidden" data-section="compare" data-lab="solar" data-i18n="s.nav.compare"></button>
+          <button class="nav-btn hidden" data-section="earthlab" data-lab="solar" data-i18n="s.nav.earthlab"></button>
+          <button class="nav-btn hidden" data-section="quiz" data-lab="solar" data-i18n="s.nav.quiz"></button>
+        </nav>
+
+        <div class="top-actions">
+          <button id="btn-lab-switch" class="btn btn-ghost btn-switch" data-i18n="app.switchToSolar"></button>
+          <button id="btn-pause-top" class="icon-btn" data-i18n-title="app.pause" aria-label="Pause">
+            <svg class="ico-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5v14M15 5v14" /></svg>
+            <svg class="ico-play hidden" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" /></svg>
+          </button>
+          <button id="btn-reset-top" class="icon-btn" data-i18n-title="app.reset" aria-label="Reset">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.5-5.8M20 4v5h-5" /></svg>
+          </button>
+          <button id="btn-lang" class="btn btn-ghost lang-btn" aria-label="Language">EN</button>
+          <button id="btn-help" class="icon-btn" data-i18n-title="app.help" aria-label="Help">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M9.5 9.2a2.6 2.6 0 0 1 5 .9c0 1.7-2.4 2-2.4 3.5M12 17.2v.1" /></svg>
+          </button>
+          <button id="btn-fullscreen" class="icon-btn" data-i18n-title="app.fullscreen" aria-label="Fullscreen">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 15v5h-5M15 4h5v5M9 20H4v-5" /></svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- ======================= WATER CYCLE LAB ======================= -->
+      <main id="lab-water" class="lab">
+        <!-- Left rail -->
+        <aside class="rail rail-left" id="water-left" aria-label="Scene views">
+          <div class="rail-head">
+            <h2 data-i18n="w.panel.views"></h2>
+            <button class="rail-close" data-close-rail="water-left" aria-label="Close">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+            </button>
+          </div>
+
+          <div class="view-list" id="water-views">
+            <button class="view-btn is-active" data-view="overview">
+              <span class="view-ico" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M3 17l6-8 4 5 3-3 5 6H3z" /><circle cx="17.5" cy="6.5" r="2" /></svg>
+              </span>
+              <span class="view-txt"><strong data-i18n="w.view.overview"></strong><em data-i18n="w.view.overview.desc"></em></span>
+            </button>
+            <button class="view-btn" data-view="evaporation">
+              <span class="view-ico" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M4 18c0-3 2-5 4-7M9 18c0-3 2-5 4-7M14 18c0-3 2-5 4-7" /><path d="M12 4v3" /></svg>
+              </span>
+              <span class="view-txt"><strong data-i18n="w.view.evaporation"></strong><em data-i18n="w.view.evaporation.desc"></em></span>
+            </button>
+            <button class="view-btn" data-view="clouds">
+              <span class="view-ico" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M7 17a4 4 0 0 1 .4-8 5 5 0 0 1 9.4 1.2A3.4 3.4 0 0 1 17 17H7z" /></svg>
+              </span>
+              <span class="view-txt"><strong data-i18n="w.view.clouds"></strong><em data-i18n="w.view.clouds.desc"></em></span>
+            </button>
+            <button class="view-btn" data-view="rain">
+              <span class="view-ico" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M7 14a4 4 0 0 1 .4-8 5 5 0 0 1 9.4 1.2A3.4 3.4 0 0 1 17 14H7z" /><path d="M8 17v2M12 17v3M16 17v2" /></svg>
+              </span>
+              <span class="view-txt"><strong data-i18n="w.view.rain"></strong><em data-i18n="w.view.rain.desc"></em></span>
+            </button>
+            <button class="view-btn" data-view="underground">
+              <span class="view-ico" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M3 8h18M3 13h18M3 18h18" /><path d="M8 8v10" stroke-dasharray="2 2" /></svg>
+              </span>
+              <span class="view-txt"><strong data-i18n="w.view.underground"></strong><em data-i18n="w.view.underground.desc"></em></span>
+            </button>
+            <button class="view-btn" data-view="cycle">
+              <span class="view-ico" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 0-3 6.2" /><path d="M20 5v7h-7" /></svg>
+              </span>
+              <span class="view-txt"><strong data-i18n="w.view.cycle"></strong><em data-i18n="w.view.cycle.desc"></em></span>
+            </button>
+          </div>
+
+          <div class="rail-head rail-head-sub">
+            <h2 data-i18n="w.panel.presets"></h2>
+          </div>
+          <div class="preset-grid" id="water-presets">
+            <button class="preset" data-preset="sunny">
+              <span class="preset-swatch" data-swatch="sunny" aria-hidden="true"></span>
+              <span data-i18n="w.preset.sunny"></span>
+            </button>
+            <button class="preset" data-preset="humid">
+              <span class="preset-swatch" data-swatch="humid" aria-hidden="true"></span>
+              <span data-i18n="w.preset.humid"></span>
+            </button>
+            <button class="preset" data-preset="cooling">
+              <span class="preset-swatch" data-swatch="cooling" aria-hidden="true"></span>
+              <span data-i18n="w.preset.cooling"></span>
+            </button>
+            <button class="preset" data-preset="rainy">
+              <span class="preset-swatch" data-swatch="rainy" aria-hidden="true"></span>
+              <span data-i18n="w.preset.rainy"></span>
+            </button>
+            <button class="preset" data-preset="dry">
+              <span class="preset-swatch" data-swatch="dry" aria-hidden="true"></span>
+              <span data-i18n="w.preset.dry"></span>
+            </button>
+          </div>
+
+          <div class="rail-block">
+            <button id="btn-water-tour" class="btn btn-soft btn-block">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+              <span data-i18n="w.tour.start"></span>
+            </button>
+            <button class="btn btn-quiet btn-block" data-open="about" data-lab="water">
+              <span data-i18n="app.aboutScience"></span>
+            </button>
+          </div>
+        </aside>
+
+        <!-- Stage -->
+        <section class="stage" id="water-stage">
+          <canvas id="water-canvas" class="scene-canvas"></canvas>
+          <div class="labels" id="water-labels" aria-live="off"></div>
+          <div class="stage-hud">
+            <div class="hud-chip" id="water-clock" title="Model time">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" /><path d="M12 7.5V12l3 2" /></svg>
+              <span id="water-clock-text">Day 0 · 00:00</span>
+            </div>
+            <div class="hud-chip hud-status" id="water-status">Running</div>
+            <button class="hud-chip hud-btn" id="water-camreset" data-i18n-title="app.cameraReset">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V5h3M20 16v3h-3M17 5h3v3M7 19H4v-3" /><circle cx="12" cy="12" r="3" /></svg>
+              <span data-i18n="app.cameraReset"></span>
+            </button>
+            <button class="hud-chip hud-btn" id="water-quality" data-quality="high">
+              <span id="water-quality-text">High</span>
+            </button>
+          </div>
+
+          <div class="stage-footer">
+            <div class="stage-chain" id="stage-chain" aria-label="Water cycle stages">
+              <button class="chain-btn" data-stage="evaporation" data-i18n="w.stage.evaporation"></button>
+              <span class="chain-arrow" aria-hidden="true">→</span>
+              <button class="chain-btn" data-stage="condensation" data-i18n="w.stage.condensation"></button>
+              <span class="chain-arrow" aria-hidden="true">→</span>
+              <button class="chain-btn" data-stage="precipitation" data-i18n="w.stage.precipitation"></button>
+              <span class="chain-arrow" aria-hidden="true">→</span>
+              <button class="chain-btn" data-stage="collection" data-i18n="w.stage.collection"></button>
+              <span class="chain-branch" aria-hidden="true">↳</span>
+              <button class="chain-btn chain-soft" data-stage="infiltration" data-i18n="w.stage.infiltration"></button>
+              <button class="chain-btn chain-soft" data-stage="transpiration" data-i18n="w.stage.transpiration"></button>
+            </div>
+          </div>
+
+          <div id="rain-banner" class="banner hidden">
+            <span class="banner-dot" aria-hidden="true"></span>
+            <span id="rain-banner-text">Rain demonstration</span>
+          </div>
+        </section>
+
+        <!-- Right rail -->
+        <aside class="rail rail-right" id="water-right" aria-label="Weather controls">
+          <div class="rail-head">
+            <h2 data-i18n="w.panel.controls"></h2>
+            <button class="rail-close" data-close-rail="water-right" aria-label="Close">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+            </button>
+          </div>
+
+          <div class="ctrl-list" id="water-controls">
+            <div class="ctrl" data-ctrl="sunlight">
+              <label for="sunlight"><span data-i18n="w.ctrl.sunlight"></span><b id="out-sunlight">85%</b></label>
+              <input type="range" id="sunlight" min="0" max="100" value="85" step="1" data-i18n-aria="w.ctrl.sunlight" />
+              <p class="hint" data-i18n="w.ctrl.sunlight.hint"></p>
+            </div>
+            <div class="ctrl" data-ctrl="temperature">
+              <label for="temperature"><span data-i18n="w.ctrl.temperature"></span><b id="out-temperature">28 °C</b></label>
+              <input type="range" id="temperature" min="5" max="40" value="28" step="1" data-i18n-aria="w.ctrl.temperature" />
+              <p class="hint" data-i18n="w.ctrl.temperature.hint"></p>
+            </div>
+            <div class="ctrl" data-ctrl="humidity">
+              <label for="humidity"><span data-i18n="w.ctrl.humidity"></span><b id="out-humidity">55%</b></label>
+              <input type="range" id="humidity" min="20" max="98" value="55" step="1" data-i18n-aria="w.ctrl.humidity" />
+              <p class="hint" data-i18n="w.ctrl.humidity.hint"></p>
+            </div>
+            <div class="ctrl" data-ctrl="wind">
+              <label for="wind"><span data-i18n="w.ctrl.wind"></span><b id="out-wind">3 m/s</b></label>
+              <input type="range" id="wind" min="0" max="14" value="3" step="0.5" data-i18n-aria="w.ctrl.wind" />
+              <p class="hint" data-i18n="w.ctrl.wind.hint"></p>
+            </div>
+            <div class="ctrl" data-ctrl="cooling">
+              <label for="cooling"><span data-i18n="w.ctrl.cooling"></span><b id="out-cooling">12 °C</b></label>
+              <input type="range" id="cooling" min="0" max="16" value="12" step="0.5" data-i18n-aria="w.ctrl.cooling" />
+              <p class="hint" data-i18n="w.ctrl.cooling.hint"></p>
+            </div>
+            <div class="ctrl" data-ctrl="permeability">
+              <label for="permeability"><span data-i18n="w.ctrl.permeability"></span><b id="out-permeability">55%</b></label>
+              <input type="range" id="permeability" min="5" max="95" value="55" step="1" data-i18n-aria="w.ctrl.permeability" />
+              <p class="hint" data-i18n="w.ctrl.permeability.hint"></p>
+            </div>
+          </div>
+
+          <div class="meter-card">
+            <div class="meter-row">
+              <span data-i18n="w.ctrl.evapPotential"></span>
+              <b id="out-potential">—</b>
+            </div>
+            <div class="meter-track"><div id="potential-fill" class="meter-fill meter-amber" style="width: 40%"></div></div>
+            <div class="meter-row">
+              <span data-i18n="w.ctrl.saturation"></span>
+              <b id="out-saturation">—</b>
+            </div>
+            <div class="meter-track"><div id="saturation-fill" class="meter-fill meter-blue" style="width: 40%"></div></div>
+            <p id="saturation-note" class="tiny muted"></p>
+          </div>
+
+          <div class="rail-head rail-head-sub">
+            <h2 data-i18n="w.panel.playback"></h2>
+          </div>
+          <div class="playback">
+            <div class="speed-row">
+              <label for="water-speed"><span data-i18n="app.speed"></span> <b id="out-speed">1×</b></label>
+              <input type="range" id="water-speed" min="0.5" max="8" value="1" step="0.5" data-i18n-aria="app.speed" />
+              <p class="tiny muted" data-i18n="w.play.speedHint"></p>
+            </div>
+            <div class="btn-row">
+              <button id="btn-water-pause" class="btn btn-soft">
+                <svg class="ico-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5v14M15 5v14" /></svg>
+                <svg class="ico-play hidden" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" /></svg>
+                <span data-i18n="app.pause"></span>
+              </button>
+              <button id="btn-water-reset" class="btn btn-quiet">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.5-5.8M20 4v5h-5" /></svg>
+                <span data-i18n="app.reset"></span>
+              </button>
+            </div>
+            <button id="btn-rain" class="btn btn-rain btn-block">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 13a3.5 3.5 0 0 1 .3-7 4.6 4.6 0 0 1 8.7 1A3 3 0 0 1 15.5 13H6z" /><path d="M9 16v2M12 16v3M15 16v2" /></svg>
+              <span data-i18n="w.rain.button"></span>
+            </button>
+            <p class="tiny muted" data-i18n="w.rain.hint"></p>
+          </div>
+
+          <div class="rail-head rail-head-sub">
+            <h2 data-i18n="w.panel.dashboard"></h2>
+          </div>
+          <div class="dash" id="water-dashboard">
+            <div class="dash-cell"><span data-i18n="w.dash.evaporation"></span><b id="dash-evap">0.0</b><em data-i18n="w.dash.units"></em></div>
+            <div class="dash-cell"><span data-i18n="w.dash.rainfall"></span><b id="dash-rain">0.0</b><em data-i18n="w.dash.units"></em></div>
+            <div class="dash-cell"><span data-i18n="w.dash.cloud"></span><b id="dash-cloud">0.0</b><em data-i18n="w.budget.units"></em></div>
+            <div class="dash-cell"><span data-i18n="w.dash.surface"></span><b id="dash-surface">0.0</b><em data-i18n="w.budget.units"></em></div>
+            <div class="dash-cell"><span data-i18n="w.dash.groundwater"></span><b id="dash-groundwater">0.0</b><em data-i18n="w.budget.units"></em></div>
+            <div class="dash-cell"><span data-i18n="w.dash.soil"></span><b id="dash-soil">0.0</b><em data-i18n="w.budget.units"></em></div>
+            <div class="dash-cell"><span data-i18n="w.dash.vapour"></span><b id="dash-vapour">0.0</b><em data-i18n="w.budget.units"></em></div>
+            <div class="dash-cell"><span data-i18n="w.dash.waterTable"></span><b id="dash-table">0.0</b><em>m</em></div>
+          </div>
+
+          <div class="budget-card">
+            <div class="budget-head">
+              <h3 data-i18n="w.budget.title"></h3>
+              <span id="budget-total" class="budget-total">1000</span>
+            </div>
+            <div class="budget-bar" id="budget-bar" role="img" aria-label="Water budget">
+              <div class="seg seg-surface" data-store="surface"></div>
+              <div class="seg seg-vapour" data-store="vapour"></div>
+              <div class="seg seg-cloud" data-store="cloud"></div>
+              <div class="seg seg-land" data-store="land"></div>
+              <div class="seg seg-soil" data-store="soil"></div>
+              <div class="seg seg-groundwater" data-store="groundwater"></div>
+            </div>
+            <ul class="legend" id="budget-legend">
+              <li><i class="dot seg-surface"></i><span data-i18n="w.budget.surface"></span><b data-leg="surface">0</b></li>
+              <li><i class="dot seg-vapour"></i><span data-i18n="w.budget.vapour"></span><b data-leg="vapour">0</b></li>
+              <li><i class="dot seg-cloud"></i><span data-i18n="w.budget.cloud"></span><b data-leg="cloud">0</b></li>
+              <li><i class="dot seg-land"></i><span data-i18n="w.budget.land"></span><b data-leg="land">0</b></li>
+              <li><i class="dot seg-soil"></i><span data-i18n="w.budget.soil"></span><b data-leg="soil">0</b></li>
+              <li><i class="dot seg-groundwater"></i><span data-i18n="w.budget.groundwater"></span><b data-leg="groundwater">0</b></li>
+            </ul>
+            <p class="tiny muted" id="budget-note">
+              <span data-i18n="w.budget.conserved"></span> · <span data-i18n="app.illustrative"></span>
+            </p>
+          </div>
+        </aside>
+      </main>
+
+      <!-- ======================= SOLAR SYSTEM LAB ======================= -->
+      <main id="lab-solar" class="lab hidden">
+        <aside class="rail rail-left" id="solar-left" aria-label="Planets">
+          <div class="rail-head">
+            <h2 data-i18n="s.panel.planets"></h2>
+            <button class="rail-close" data-close-rail="solar-left" aria-label="Close">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+            </button>
+          </div>
+          <div class="planet-list" id="planet-list"></div>
+
+          <div class="rail-head rail-head-sub">
+            <h2 data-i18n="s.panel.camera"></h2>
+          </div>
+          <div class="cam-list">
+            <button class="cam-btn is-active" data-cam="overview" data-i18n="s.cam.overview"></button>
+            <button class="cam-btn" data-cam="earthmoon" data-i18n="s.cam.earthmoon"></button>
+            <button class="cam-btn" data-cam="size" data-i18n="s.cam.size"></button>
+          </div>
+
+          <div class="rail-block">
+            <button id="btn-solar-tour" class="btn btn-soft btn-block">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+              <span data-i18n="s.tour.start"></span>
+            </button>
+            <button class="btn btn-quiet btn-block" data-open="about" data-lab="solar">
+              <span data-i18n="app.aboutScience"></span>
+            </button>
+          </div>
+        </aside>
+
+        <section class="stage" id="solar-stage">
+          <canvas id="solar-canvas" class="scene-canvas"></canvas>
+          <div class="labels" id="solar-labels" aria-live="off"></div>
+          <div class="stage-hud">
+            <div class="hud-chip" id="solar-clock">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" /><path d="M12 7.5V12l3 2" /></svg>
+              <span id="solar-clock-text">Day 0</span>
+            </div>
+            <div class="hud-chip hud-status" id="solar-status">1× · 1 day/s</div>
+            <button class="hud-chip hud-btn" id="solar-camreset">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V5h3M20 16v3h-3M17 5h3v3M7 19H4v-3" /><circle cx="12" cy="12" r="3" /></svg>
+              <span data-i18n="app.cameraReset"></span>
+            </button>
+            <button class="hud-chip hud-btn" id="solar-quality" data-quality="high"><span id="solar-quality-text">High</span></button>
+          </div>
+
+          <div id="size-caption" class="size-caption hidden">
+            <strong data-i18n="s.cam.size"></strong>
+            <span data-i18n="s.sizeNote"></span>
+          </div>
+
+          <div class="info-card" id="solar-info">
+            <div class="info-head">
+              <span class="info-swatch" id="info-swatch" aria-hidden="true"></span>
+              <div>
+                <h3 id="info-name">Earth</h3>
+                <p id="info-type" class="muted">Rocky planet</p>
+              </div>
+              <button class="info-close" id="info-close" aria-label="Close">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+              </button>
+            </div>
+            <dl class="info-facts" id="info-facts"></dl>
+            <p class="info-fact" id="info-fact"></p>
+            <button class="btn btn-soft btn-block" id="info-focus"></button>
+          </div>
+        </section>
+
+        <aside class="rail rail-right" id="solar-right" aria-label="Time controls">
+          <div class="rail-head">
+            <h2 data-i18n="s.panel.time"></h2>
+            <button class="rail-close" data-close-rail="solar-right" aria-label="Close">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+            </button>
+          </div>
+          <div class="playback">
+            <div class="speed-row">
+              <label for="solar-speed"><span data-i18n="s.ctrl.speed"></span> <b id="out-solar-speed">1×</b></label>
+              <input type="range" id="solar-speed" min="0" max="100" value="21" step="1" />
+              <p class="tiny muted" id="base-rate-note">1× = 1 Earth day each second</p>
+            </div>
+            <div class="btn-row">
+              <button id="btn-solar-pause" class="btn btn-soft">
+                <svg class="ico-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5v14M15 5v14" /></svg>
+                <svg class="ico-play hidden" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" /></svg>
+                <span data-i18n="app.pause"></span>
+              </button>
+              <button id="btn-solar-reset" class="btn btn-quiet">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.5-5.8M20 4v5h-5" /></svg>
+                <span data-i18n="app.reset"></span>
+              </button>
+            </div>
+          </div>
+
+          <div class="rail-head rail-head-sub">
+            <h2 data-i18n="s.panel.motion"></h2>
+          </div>
+          <div class="switch-list">
+            <label class="switch"><input type="checkbox" id="toggle-rotation" checked /><span class="switch-track"></span><span data-i18n="s.ctrl.rotation"></span></label>
+            <label class="switch"><input type="checkbox" id="toggle-revolution" checked /><span class="switch-track"></span><span data-i18n="s.ctrl.revolution"></span></label>
+            <label class="switch"><input type="checkbox" id="toggle-orbits" checked /><span class="switch-track"></span><span data-i18n="s.ctrl.orbits"></span></label>
+            <label class="switch"><input type="checkbox" id="toggle-labels" checked /><span class="switch-track"></span><span data-i18n="s.ctrl.labels"></span></label>
+            <label class="switch"><input type="checkbox" id="toggle-belt" checked /><span class="switch-track"></span><span data-i18n="s.ctrl.belt"></span></label>
+          </div>
+
+          <p class="note-box tiny"><span data-i18n="s.ctrl.tilt"></span> <span data-i18n="s.ctrl.scale"></span></p>
+
+          <div class="rail-head rail-head-sub">
+            <h2 data-i18n="app.time"></h2>
+          </div>
+          <div class="time-card">
+            <div class="time-big" id="solar-time-big">Day 0</div>
+            <div class="time-sub" id="solar-time-years">0.00 Earth years</div>
+          </div>
+        </aside>
+      </main>
+
+      <!-- ======================= SHARED BOTTOM UI ======================= -->
+      <div class="mobile-tabs" id="mobile-tabs">
+        <button data-mobile="views" data-i18n="app.mobileViews"></button>
+        <button data-mobile="controls" data-i18n="app.sheet"></button>
+        <button data-mobile="data" data-i18n="app.mobileData"></button>
+      </div>
+
+      <div class="tour-bar hidden" id="tour-bar" role="dialog" aria-live="polite">
+        <div class="tour-body">
+          <div class="tour-step" id="tour-step">Step 1 of 6</div>
+          <h3 id="tour-title">Guided exhibition</h3>
+          <p id="tour-text"></p>
+        </div>
+        <div class="tour-actions">
+          <button class="btn btn-quiet btn-sm" id="tour-prev" data-i18n="app.previous"></button>
+          <button class="btn btn-quiet btn-sm" id="tour-pause" data-i18n="app.pause"></button>
+          <button class="btn btn-primary btn-sm" id="tour-next" data-i18n="app.next"></button>
+          <button class="icon-btn" id="tour-exit" data-i18n-title="app.exit" aria-label="Exit tour">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================= DRAWER ============================= -->
+    <div id="drawer-scrim" class="scrim hidden"></div>
+    <aside id="drawer" class="drawer hidden" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+      <div class="drawer-head">
+        <h2 id="drawer-title">Experiments</h2>
+        <button class="icon-btn" id="drawer-close" data-i18n-title="app.close" aria-label="Close">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+        </button>
+      </div>
+      <div class="drawer-body" id="drawer-body"></div>
+    </aside>
+
+    <!-- ============================= MODAL ============================= -->
+    <div id="modal-scrim" class="scrim hidden"></div>
+    <div id="modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-head">
+        <h2 id="modal-title">Help</h2>
+        <button class="icon-btn" id="modal-close" data-i18n-title="app.close" aria-label="Close">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+        </button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+
+    <div id="toast-host" class="toast-host" aria-live="polite"></div>
+
+  </body>
+</html>

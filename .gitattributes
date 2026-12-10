@@ -1,0 +1,2 @@
+# Screenshots are test evidence; keep them out of language statistics.
+tests/*.png binary

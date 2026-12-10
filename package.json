@@ -1,0 +1,25 @@
+{
+  "name": "jal-chakra-solar-explorer",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Two interactive 3D science labs for Class 7-8: Jal Chakra (water cycle) and Solar Explorer (solar system).",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "build:pages": "node build-pages.mjs"
+  },
+  "dependencies": {
+    "three": "^0.180.0"
+  },
+  "devDependencies": {
+    "vite": "^7.1.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/erabhishek12/jal-chakra-solar-explorer"
+  },
+  "homepage": "https://erabhishek12.github.io/jal-chakra-solar-explorer/",
+  "license": "MIT"
+}

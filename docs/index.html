@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Class 7–8 Science Labs · Jal Chakra &amp; Solar Explorer</title>
+    <meta
+      name="description"
+      content="Two interactive 3D science labs: the water cycle (Jal Chakra) and the solar system (Solar Explorer)."
+    />
+    <style>
+      :root {
+        --paper: #fbfaf6;
+        --ink: #17262d;
+        --ink-soft: #5b6d75;
+        --line: #e3e0d6;
+        --water: #2b7fa8;
+        --water-soft: #e8f2f7;
+        --sun: #c8791a;
+        --sun-soft: #fdf1e0;
+        --night: #0d1420;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background: radial-gradient(1200px 700px at 50% -10%, #ffffff 0%, var(--paper) 55%, #f1eee6 100%);
+        color: var(--ink);
+        font-family: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 48px 20px 40px;
+      }
+      header { text-align: center; max-width: 620px; }
+      .eyebrow {
+        font-size: 11px;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--ink-soft);
+        margin: 0 0 10px;
+      }
+      h1 { font-size: clamp(24px, 4vw, 34px); line-height: 1.15; margin: 0 0 12px; letter-spacing: -0.02em; }
+      header p { margin: 0; color: var(--ink-soft); font-size: 14.5px; line-height: 1.6; }
+      .cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 18px;
+        width: 100%;
+        max-width: 760px;
+        margin-top: 34px;
+      }
+      a.card {
+        display: block;
+        text-decoration: none;
+        color: inherit;
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 22px;
+        box-shadow: 0 10px 26px -22px rgba(16, 34, 42, 0.45);
+        transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+      }
+      a.card:hover, a.card:focus-visible {
+        transform: translateY(-3px);
+        box-shadow: 0 16px 34px -22px rgba(16, 34, 42, 0.5);
+        border-color: #cfd8dd;
+      }
+      .thumb {
+        height: 96px;
+        border-radius: 11px;
+        margin-bottom: 16px;
+        display: grid;
+        place-items: center;
+        font-size: 26px;
+        color: #fff;
+      }
+      .thumb.water { background: linear-gradient(135deg, #7fc0d9 0%, #2b7fa8 52%, #1d5f80 100%); }
+      .thumb.solar { background: radial-gradient(circle at 26% 34%, #ffd479 0%, #d68a22 28%, #24170b 62%, #0b1220 100%); }
+      .card h2 { margin: 0 0 6px; font-size: 18px; letter-spacing: -0.01em; }
+      .card p { margin: 0 0 14px; font-size: 13.5px; line-height: 1.55; color: var(--ink-soft); }
+      .go { font-size: 13px; font-weight: 650; }
+      .card.w a .go, a.card.w .go { color: var(--water); }
+      a.card.s .go { color: var(--sun); }
+      .tag {
+        display: inline-block;
+        font-size: 10.5px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        padding: 3px 8px;
+        border-radius: 99px;
+        margin-bottom: 12px;
+        background: var(--water-soft);
+        color: var(--water);
+      }
+      a.card.s .tag { background: var(--sun-soft); color: var(--sun); }
+      footer {
+        margin-top: 34px;
+        font-size: 12.5px;
+        color: var(--ink-soft);
+        text-align: center;
+        line-height: 1.7;
+        max-width: 620px;
+      }
+      footer code { background: #fff; border: 1px solid var(--line); padding: 1px 5px; border-radius: 5px; font-size: 12px; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <p class="eyebrow">Class 7–8 · Interactive 3D science</p>
+      <h1>Two worlds you can walk around and steer</h1>
+      <p>
+        Both labs are real WebGL scenes built with Three.js. Nothing is a video or a
+        picture — change a slider and the simulated physics answers back.
+      </p>
+    </header>
+
+    <div class="cards">
+      <a class="card w" href="./water/">
+        <div class="thumb water">💧</div>
+        <span class="tag">Water cycle</span>
+        <h2>Jal Chakra</h2>
+        <p>
+          Sunlight, temperature, humidity, wind, cloud cooling and soil type drive
+          evaporation, condensation, rain and groundwater — with a water budget that
+          always stays at 1000 units.
+        </p>
+        <span class="go">Open the water lab →</span>
+      </a>
+
+      <a class="card s" href="./solar/">
+        <div class="thumb solar">🪐</div>
+        <span class="tag">Solar system</span>
+        <h2>Solar Explorer</h2>
+        <p>
+          The Sun and eight planets at their true relative orbital speeds, correct
+          axial tilts, Saturn's rings, a size-comparison view and an Earth day/night lab.
+        </p>
+        <span class="go">Open the solar lab →</span>
+      </a>
+    </div>
+
+    <footer>
+      Built with HTML, CSS and plain JavaScript modules plus Three.js and Vite.
+      <br />
+      Source, tests and teacher notes:
+      <a href="./README.md">README</a>
+      · <a href="https://github.com/erabhishek12/jal-chakra-solar-explorer">source on GitHub</a> · <a href="../">all projects</a>
+    </footer>
+  </body>
+</html>
